@@ -11,8 +11,8 @@ from django.shortcuts import get_object_or_404
 # Create your views here.
 def user_view(request,pk):
     user =  get_object_or_404(Utilisateur,pk=pk)
-    # if request.user.pk != user.pk and not request.user.is_staff:
-    #     raise PermissionDenied 
+    if request.user.pk != user.pk and not request.user.is_staff:
+        raise PermissionDenied 
 
     return render(request, 'user_view.html', {'user':user})
 
