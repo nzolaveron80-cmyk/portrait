@@ -50,9 +50,9 @@ def manage(request,):
 
  
 def delete(request,pk):
-    use = Utilisateur.objects.get(pk=pk)
+    user = Utilisateur.objects.get(pk=pk)
     if request.method=='POST':
-        use.delete()
+        user.delete()
         return redirect('manage')
-    return render(request, 'delete.html', {'user':use})
+    return render(request, 'delete.html', {'user':user})
  
