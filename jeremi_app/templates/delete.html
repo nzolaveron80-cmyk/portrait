@@ -1,0 +1,138 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation de suppression - Jeremi</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+          :root {
+            --bg-dark: #12122b;
+            --bg-card: #1f1f3a;
+            --violet: #7c4dff;
+            --rouge: #e63946;
+            --blanc: #ffffff;
+            --gris-texte: #1f1f41;
+            --noir-footer: #080816;
+            --or: #ffc107;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color:var(--bg-card);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* --- LE BLOC DE CONFIRMATION --- */
+        .confirm-card {
+            width: 100%;
+            max-width: 500px;
+            background-color: var(--blanc);
+            padding: 50px 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgb(236, 226, 227);
+     
+            text-align: center;
+            
+            /* Texture feuille romance */
+           
+            background-size: 20px 20px;
+        }
+
+        .confirm-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: var(--violet);
+            margin-bottom: 20px;
+        }
+
+        .confirm-text {
+            color: var(--bg-dark);
+            font-size: 1.1rem;
+            margin-bottom: 35px;
+            line-height: 1.5;
+        }
+
+        /* --- BOUTONS --- */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border: none;
+            display: inline-block;
+        }
+
+        /* Bouton Supprimer (Rouge) */
+        .btn-delete {
+            background: linear-gradient(135deg, var(--bg-card), var(--violet));
+            color: white;
+      
+        }
+
+        .btn-delete:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--violet);
+            filter: brightness(1.1);
+        }
+
+        /* Bouton Annuler (Rose/Blanc) */
+        .btn-cancel {
+            background-color: transparent;
+            color: var(--bg-dark);
+            border: 1px solid var(--rose-tendre);
+        }
+
+        .btn-cancel:hover {
+            background-color:var(--violet) ;
+            color: white;
+        }
+
+        /* Responsivité */
+        @media (max-width: 480px) {
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="confirm-card">
+        <h1 class="confirm-title">Attention...</h1>
+        
+        <form action="" method="POST">
+            {% csrf_token %}
+            
+            <p class="confirm-text">
+                Voulez-vous vraiment supprimer cet utilisateur ? <br>
+                <small style="color: var(--rose-tendre);">Cette action est irréversible.</small>
+            </p>
+            
+            <div class="button-group">
+                <button type="submit" class="btn btn-delete">Supprimer</button>
+                
+                <a href="javascript:history.back()" class="btn btn-cancel">Annuler</a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

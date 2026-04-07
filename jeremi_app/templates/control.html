@@ -1,0 +1,186 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentification - Jeremi</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #12122b;
+            --bg-card: #1f1f3a;
+            --violet: #7c4dff;
+            --rouge: #e63946;
+            --blanc: #ffffff;
+            --gris-texte: #a0a0b0;
+            --noir-footer: #080816;
+            --or: #ffc107;
+            --shadow: #ddd2fd;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-card);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        .auth-form {
+            width: 100%;
+            max-width: 450px;
+            background-color: var(--blanc);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(230, 57, 70, 0.1);
+            border: 1px solid var(--violet);
+            background-image: radial-gradient(var(--shadow) 1.5px, transparent 1.5px);
+            background-size: 20px 20px;
+            box-sizing: border-box; /* Crucial pour ne pas déborder */
+        }
+
+        .form-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.6rem, 8vw, 2.5rem);
+            color: var(--bg-dark);
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--violet);
+            margin-bottom: 6px;
+            margin-left: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Stylisation des inputs Django */
+        .input-wrapper input, .input-wrapper select, .input-wrapper textarea {
+            width: 100%;
+            padding: 14px 20px;
+            border: 2px solid var(--shadow);
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            color: var(--bg-dark);
+            background-color: rgba(255, 255, 255, 0.9);
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--violet);
+            outline: none;
+            box-shadow: 0 0 10px var(--shadow);
+        }
+
+        .btn-submit {
+            width: 100%;
+            margin-top: 15px;
+            padding: 16px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--bg-card), var(--violet));
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px #b39cfa;
+        }
+
+        /* --- RESPONSIVITÉ --- */
+
+        /* Écrans standards mobiles (600px et moins) */
+        @media (max-width: 600px) {
+            .auth-form {
+                padding: 30px 20px;
+                border-radius: 20px;
+            }
+        }
+
+        /* Écrans étroits (380px et moins) */
+        @media (max-width: 380px) {
+            .form-title { font-size: 1.8rem; }
+            .auth-form { padding: 25px 15px; }
+            .input-wrapper input { padding: 12px 15px; }
+        }
+
+        /* --- CIBLE SPÉCIFIQUE : 300px --- */
+        @media (max-width: 320px) {
+            body { padding: 5px; } /* On réduit les marges extérieures au strict minimum */
+            
+            .auth-form {
+                padding: 20px 10px; /* On réduit le padding interne pour laisser de la place aux champs */
+                border-radius: 15px;
+            }
+
+            .form-title {
+                font-size: 1.5rem; /* Réduction du titre pour éviter le retour à la ligne brutal */
+                margin-bottom: 15px;
+            }
+
+            .form-group label {
+                font-size: 0.75rem; /* Texte plus petit pour gagner de la hauteur */
+                margin-left: 2px;
+            }
+
+            .input-wrapper input {
+                padding: 10px 12px;
+                font-size: 14px; /* On descend légèrement sous les 16px pour la lisibilité sur 300px */
+                border-radius: 25px; /* Moins arrondi pour gagner de l'espace visuel */
+            }
+
+            .btn-submit {
+                padding: 12px;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Correction pour les téléphones en mode paysage (hauteur courte) */
+        @media (max-height: 500px) {
+            body { align-items: flex-start; padding: 20px 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <form method="POST" class="auth-form" enctype="multipart/form-data">
+        <div class="form-title">Enregistrer un client</div>
+        
+        {% csrf_token %} 
+        
+        {% for field in form %}
+        <div class="form-group">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            <div class="input-wrapper">
+                {{ field }}
+            </div>
+            {% if field.errors %}
+            <p class="error-text" style="color: var(--rouge); font-size: 0.7rem; margin: 5px 0 0 5px;">
+                {{ field.errors.0 }}
+            </p>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="btn-submit">Valider</button>
+    </form>
+
+</body>
+</html>
